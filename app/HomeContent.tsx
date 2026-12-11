@@ -26,9 +26,10 @@ export default function Home() {
       <nav className="fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center">
         {/* Menu Desktop (Esconde no Mobile) */}
         <div className="hidden md:flex gap-6 px-7 py-1">
-          <Link href="/" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">Projects</Link>
-          <Link href="/about" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">About Us</Link>
-          <Link href="/contact" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">Contact Us</Link>
+          <Link href="/" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
+          <Link href="/servicos" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
+          <Link href="/about" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
+          <Link href="/contact" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
         </div>
 
         {/* Botão Hambúrguer (Apenas Mobile) */}
@@ -56,9 +57,10 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col gap-8 mt-20">
-                <Link onClick={() => setIsMenuOpen(false)} href="/" className="text-black text-4xl font-black uppercase tracking-widest">Projects</Link>
-                <Link onClick={() => setIsMenuOpen(false)} href="/about" className="text-black text-4xl font-black uppercase tracking-widest">About Us</Link>
-                <Link onClick={() => setIsMenuOpen(false)} href="/contact" className="text-black text-4xl font-black uppercase tracking-widest">Contact Us</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/" className="text-black text-4xl font-medium tracking-tight">Projetos</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/servicos" className="text-black text-4xl font-medium tracking-tight">Serviços</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/about" className="text-black text-4xl font-medium tracking-tight">Sobre</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/contact" className="text-black text-4xl font-medium tracking-tight">Contacto</Link>
               </div>
 
               <div className="mt-auto flex gap-6 pb-10">
@@ -84,6 +86,29 @@ export default function Home() {
           />
         </Link>
       </div>
+
+      {/* Apresentação: o que fazemos e como falar connosco */}
+      <section className="w-full px-6 md:px-14 pt-28 md:pt-36 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div className="max-w-2xl">
+          <h1 className="text-4xl md:text-6xl font-medium tracking-tight text-[#1b1a17] leading-[1.05]">
+            Visualização 3D de arquitetura
+          </h1>
+          <p className="mt-4 text-base md:text-lg text-black/70 leading-relaxed">
+            Renders de exteriores e interiores, vídeos promocionais, plantas humanizadas, tours 360° e websites.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/contact" className="rounded-full bg-[#1b1a17] text-[#efe9d8] px-7 py-3 text-sm font-medium hover:bg-black/80 transition-colors">
+            Pedir proposta
+          </Link>
+          <a href="https://wa.me/351910891529" target="_blank" rel="noopener noreferrer" className="rounded-full border border-black/30 px-7 py-3 text-sm font-medium text-black hover:bg-black/5 transition-colors">
+            WhatsApp
+          </a>
+          <a href="tel:+351910891529" className="px-2 py-3 text-sm font-medium text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">
+            +351 910 891 529
+          </a>
+        </div>
+      </section>
 
       {/* Grelha Masonry */}
       <section className="w-full px-0 py-1">
@@ -154,8 +179,8 @@ export default function Home() {
       {/* Rodapé */}
       <footer className="bg-[#d3b890] py-8 border-t border-black/5 font-satoshi">
         <div className="w-full flex flex-col md:flex-row justify-between items-center px-10 gap-6 md:gap-0">
-          <p className="text-[10px] tracking-[0.2em] text-gray-500 uppercase font-medium">
-            © 2025 Rumu Studio.
+          <p className="text-xs text-black/50">
+            © 2025 Rumu Studio · Vizela, Portugal · <a href="mailto:geral@rumustudio.pt" className="underline">geral@rumustudio.pt</a>
           </p>
 
           <div className="flex flex-row gap-5 items-center">

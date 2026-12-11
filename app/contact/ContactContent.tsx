@@ -58,9 +58,10 @@ export default function ContactPage() {
         
         {/* Menu Desktop (Esconde no Mobile) */}
         <div className="hidden md:flex gap-6 px-7 py-1">
-          <Link href="/" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">Projects</Link>
-          <Link href="/about" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">About Us</Link>
-          <Link href="/contact" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">Contact Us</Link>
+          <Link href="/" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
+          <Link href="/servicos" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
+          <Link href="/about" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
+          <Link href="/contact" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
         </div>
 
         {/* Botão Hambúrguer (Apenas Mobile) */}
@@ -88,9 +89,10 @@ export default function ContactPage() {
               </div>
               
               <div className="flex flex-col gap-8 mt-20">
-                <Link onClick={() => setIsMenuOpen(false)} href="/" className="text-black text-4xl font-black uppercase tracking-widest">Projects</Link>
-                <Link onClick={() => setIsMenuOpen(false)} href="/about" className="text-black text-4xl font-black uppercase tracking-widest">About Us</Link>
-                <Link onClick={() => setIsMenuOpen(false)} href="/contact" className="text-black text-4xl font-black uppercase tracking-widest">Contact Us</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/" className="text-black text-4xl font-medium tracking-tight">Projetos</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/servicos" className="text-black text-4xl font-medium tracking-tight">Serviços</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/about" className="text-black text-4xl font-medium tracking-tight">Sobre</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/contact" className="text-black text-4xl font-medium tracking-tight">Contacto</Link>
               </div>
 
               <div className="mt-auto flex gap-6 pb-10">
@@ -129,9 +131,18 @@ export default function ContactPage() {
             transition={{ duration: 0.8 }}
             className="flex flex-col gap-10"
           >
-            <h1 className="text-5xl md:text-7xl font-black uppercase tracking-widest text-white whitespace-pre-line">
-              {isSubmitted ? "THANK \n YOU" : "GET IN  TOUCH"}
+            <h1 className="text-4xl md:text-6xl font-medium tracking-tight text-[#1b1a17] whitespace-pre-line">
+              {isSubmitted ? "Obrigado" : "Peça uma proposta"}
             </h1>
+
+            {!isSubmitted && (
+              <p className="text-base text-black/75 leading-relaxed -mt-4">
+                Envie as plantas e diga-nos o que precisa. Ou fale já connosco:{" "}
+                <a href="tel:+351910891529" className="underline">+351 910 891 529</a> ·{" "}
+                <a href="https://wa.me/351910891529" target="_blank" rel="noopener noreferrer" className="underline">WhatsApp</a> ·{" "}
+                <a href="mailto:geral@rumustudio.pt" className="underline">geral@rumustudio.pt</a>
+              </p>
+            )}
 
             <AnimatePresence mode="wait">
               {!isSubmitted ? (
@@ -144,47 +155,47 @@ export default function ContactPage() {
                   onSubmit={handleSubmit}
                 >
                   <div className="flex flex-col gap-2">
-                    <label className="text-[14px] uppercase tracking-[0.3em] text-white font-bold">Name</label>
+                    <label className="text-sm font-medium text-black/70">Nome</label>
                     <input
                       name="name"
                       required
                       type="text"
-                      className="bg-transparent border-b border-black/20 py-2 focus:border-black outline-none transition-colors text-black text-sm uppercase tracking-[0.1em] placeholder:text-white/50 font-satoshi"
-                      placeholder="Your Name"
+                      className="bg-transparent border-b border-black/30 py-2 focus:border-black outline-none transition-colors text-black text-base placeholder:text-black/40 font-satoshi"
+                      placeholder="O seu nome"
                     />
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-[14px] uppercase tracking-[0.3em] text-white font-bold">Email</label>
+                    <label className="text-sm font-medium text-black/70">Email</label>
                     <input
                       required
                       name="email"
                       type="email"
-                      className="bg-transparent border-b border-black/20 py-2 focus:border-black outline-none transition-colors text-black text-sm uppercase tracking-[0.1em] placeholder:text-white/50 font-satoshi"
+                      className="bg-transparent border-b border-black/30 py-2 focus:border-black outline-none transition-colors text-black text-base placeholder:text-black/40 font-satoshi"
                       placeholder="email@example.com"
                     />
                   </div>
 
                   <div className="flex flex-col gap-2">
-                    <label className="text-[14px] uppercase tracking-[0.3em] text-white font-bold">Message</label>
+                    <label className="text-sm font-medium text-black/70">Mensagem</label>
                     <textarea
                       name="message"
                       required
                       rows={8}
-                      className="bg-transparent border-b border-black/20 py-2 focus:border-black outline-none transition-colors text-black text-sm uppercase tracking-[0.1em] placeholder:text-white/50 font-satoshi resize-none"
-                      placeholder="Tell us about your project"
+                      className="bg-transparent border-b border-black/30 py-2 focus:border-black outline-none transition-colors text-black text-base placeholder:text-black/40 font-satoshi resize-none"
+                      placeholder="Fale-nos do projeto: tipo de imagens, quantidade e prazo"
                     />
                   </div>
 
                   <button
                     disabled={isLoading}
                     type="submit"
-                    className="mt-4 flex items-center justify-between group border border-black/20 px-6 py-4 hover:bg-black transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="mt-4 flex items-center justify-between group rounded-full bg-[#1b1a17] px-7 py-4 hover:bg-black/80 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    <span className="text-[10px] font-black text-white group-hover:text-[#efe9d8] uppercase tracking-[0.4em] transition-colors">
-                      {isLoading ? "Sending..." : "Send Message"}
+                    <span className="text-sm font-medium text-[#efe9d8] transition-colors">
+                      {isLoading ? "A enviar..." : "Enviar mensagem"}
                     </span>
-                    <Send size={15} className={`text-white group-hover:text-[#efe9d8] group-hover:translate-x-1 transition-all ${isLoading ? 'animate-pulse' : ''}`} />
+                    <Send size={15} className={`text-[#efe9d8] group-hover:translate-x-1 transition-all ${isLoading ? 'animate-pulse' : ''}`} />
                   </button>
                 </motion.form>
               ) : (
@@ -196,16 +207,16 @@ export default function ContactPage() {
                 >
                   <div className="flex items-center gap-4 text-white">
                     <CheckCircle2 size={32} strokeWidth={1.5} />
-                    <p className="text-sm uppercase tracking-[0.2em] font-bold">Message sent successfully.</p>
+                    <p className="text-base font-medium">Mensagem enviada.</p>
                   </div>
-                  <p className="text-gray-700 text-sm uppercase tracking-[0.1em] leading-relaxed max-w-md">
-                    Thank you for reaching out. Our team will review your message and get back to you within 24-48 hours.
+                  <p className="text-black/75 text-base leading-relaxed max-w-md">
+                    Obrigado pelo contacto. Respondemos com a proposta em 24 a 48 horas.
                   </p>
                   <button
                     onClick={() => setIsSubmitted(false)}
-                    className="mt-4 text-[10px] font-black text-white uppercase tracking-[0.4em] border-b border-white pb-1 hover:opacity-60 transition-opacity"
+                    className="mt-4 text-sm font-medium text-black underline underline-offset-4 hover:opacity-60 transition-opacity"
                   >
-                    Send another message
+                    Enviar outra mensagem
                   </button>
                 </motion.div>
               )}
@@ -220,19 +231,19 @@ export default function ContactPage() {
             className="grid grid-cols-1 md:grid-cols-3 gap-12 border-t border-black/10 pt-16"
           >
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-black">Direct Contact</h3>
-              <p className="text-sm uppercase tracking-[0.2em] text-gray-700 leading-loose">
+              <h3 className="text-sm font-medium text-black/60">Contacto direto</h3>
+              <p className="text-base text-black/80 leading-relaxed">
                 geral@rumustudio.pt <br /> +351 910 891 529
               </p>
             </div>
 
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-black">Location</h3>
-              <p className="text-sm uppercase tracking-[0.2em] text-gray-700">Guimarães, Portugal</p>
+              <h3 className="text-sm font-medium text-black/60">Localização</h3>
+              <p className="text-base text-black/80">Vizela, Portugal</p>
             </div>
 
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-black uppercase tracking-[0.3em] text-black">Social Media</h3>
+              <h3 className="text-sm font-medium text-black/60">Redes sociais</h3>
               <div className="flex flex-row gap-5 items-center mt-2">
                 <a href="https://www.instagram.com/rumu.studios/" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-50 transition-opacity"><Instagram size={24} strokeWidth={1.5} /></a>
                 <a href="https://www.linkedin.com/company/110907501/" target="_blank" rel="noopener noreferrer" className="text-black hover:opacity-50 transition-opacity"><Linkedin size={24} strokeWidth={1.5} /></a>
@@ -247,7 +258,7 @@ export default function ContactPage() {
       {/* FOOTER */}
       <footer className="bg-[#d3b890] py-10 border-t border-black/5">
         <div className="w-full flex flex-col md:flex-row justify-between items-start px-10">
-          <p className="text-[10px] tracking-[0.2em] text-gray-500 uppercase font-medium">
+          <p className="text-xs text-black/50">
             © 2025 Rumu Studio.
           </p>
 

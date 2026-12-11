@@ -3,8 +3,9 @@ import AboutContent from "./AboutContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | Rumu Studio | Architectural Storytelling",
-  description: "Learn more about Rumu Studio. We are a team of 3D artists dedicated to high-end architectural visualization and digital design.",
+  title: "Sobre o estúdio | Rumu Studio",
+  description: "Conheça o Rumu Studio, estúdio de visualização 3D de arquitetura e interiores em Vizela, Portugal.",
+  alternates: { canonical: "/about" },
   keywords: ["About Rumu Studio", "3D Artists Portugal", "Architectural Storytelling", "CGI Professionals"],
 };
 

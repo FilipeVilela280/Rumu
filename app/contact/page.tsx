@@ -3,8 +3,9 @@ import ContactContent from "./ContactContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Get a Quote | Rumu Studio",
-  description: "Start your project with Rumu Studio. Contact us for high-end 3D rendering services and architectural visualization quotes.",
+  title: "Pedir proposta | Contacto | Rumu Studio",
+  description: "Peça a sua proposta de renders 3D, vídeos, plantas humanizadas ou tours 360°. Resposta em 24 a 48 horas. Telefone +351 910 891 529.",
+  alternates: { canonical: "/contact" },
   keywords: ["Contact Rumu Studio", "3D Rendering Quote", "Hire 3D Artist", "Architectural Visualization Contact"],
 };
 

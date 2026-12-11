@@ -1,36 +1,52 @@
-import { NextResponse } from 'next/server';
-import { Resend } from 'resend';
+import { NextResponse } from "next/server";
+import { Resend } from "resend";
 
-// Inicializa o Resend com a chave que vamos por no .env
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Chave do Resend nas variáveis de ambiente do Vercel: RESEND_API_KEY
+// Email que recebe os pedidos: CONTACT_TO (se não existir, usa o de baixo)
+const TO = process.env.CONTACT_TO || "u9233301471@gmail.com";
+
+const esc = (v: unknown) =>
+  String(v ?? "")
+    .slice(0, 5000)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 
 export async function POST(request: Request) {
   try {
-    const { name, email, message } = await request.json();
+    const b = await request.json();
 
-    // Validação simples
-    if (!name || !email || !message) {
-        return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
+    // Anti-spam: robôs preenchem o campo escondido
+    if (b.company) return NextResponse.json({ ok: true });
+
+    if (!b.name || !b.email || !b.message || !/^\S+@\S+\.\S+$/.test(String(b.email))) {
+      return NextResponse.json({ error: "Campos em falta" }, { status: 400 });
     }
 
-    const data = await resend.emails.send({
-      from: 'Rumu Studio <geral@rumustudio.pt>', // Use o subdomínio configurado (send ou bounces)
-      to:['u9233301471@gmail.com'], // O email onde VOCÊ quer receber os contactos
-      replyTo: email as string,
-      subject: `Novo contacto do site: ${name}`,
+    const services = Array.isArray(b.services) && b.services.length ? b.services.map(esc).join(", ") : "Não indicado";
+    const resend = new Resend(process.env.RESEND_API_KEY);
+
+    const { error } = await resend.emails.send({
+      from: "Rumu Studio <geral@rumustudio.pt>",
+      to: [TO],
+      replyTo: String(b.email),
+      subject: `Pedido de orçamento: ${String(b.name).slice(0, 80)} — ${services}`,
       html: `
-        <h1>Novo pedido de contacto</h1>
-        <p><strong>Nome:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
+        <h2>Novo pedido de orçamento</h2>
+        <p><strong>Nome:</strong> ${esc(b.name)}</p>
+        <p><strong>Email:</strong> ${esc(b.email)}</p>
+        <p><strong>Telefone:</strong> ${esc(b.phone) || "—"}</p>
+        <p><strong>Serviços:</strong> ${services}</p>
+        <p><strong>Prazo:</strong> ${esc(b.deadline) || "Sem data definida"}</p>
         <p><strong>Mensagem:</strong></p>
-        <blockquote style="background: #f9f9f9; padding: 10px; border-left: 5px solid #ccc;">
-          ${message}
-        </blockquote>
+        <blockquote style="background:#f3f2ef;padding:12px;border-left:4px solid #d3b890;white-space:pre-wrap">${esc(b.message)}</blockquote>
       `,
     });
 
-    return NextResponse.json(data);
-  } catch (error) {
-    return NextResponse.json({ error }, { status: 500 });
+    if (error) return NextResponse.json({ error }, { status: 500 });
+    return NextResponse.json({ ok: true });
+  } catch {
+    return NextResponse.json({ error: "Erro no servidor" }, { status: 500 });
   }
 }

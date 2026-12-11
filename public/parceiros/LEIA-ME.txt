@@ -1,0 +1,1 @@
+Coloque aqui os logótipos das empresas (SVG ou PNG transparente) e registe-os em lib/partners.ts.

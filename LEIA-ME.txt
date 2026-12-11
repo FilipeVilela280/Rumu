@@ -1,0 +1,8 @@
+SITE ANTIGO (bege) + ALTERACOES ESSENCIAIS
+
+1. Extraia esta pasta para um sitio novo (ex.: Ambiente de Trabalho\Rumu-antigo).
+2. Copie a pasta "public" do seu Rumu-main para dentro desta pasta
+   (tem as imagens img1..img58, o logo, o AnimacaoLogo.json e video1.mp4).
+3. Crie um ficheiro .env.local com a linha:  RESEND_API_KEY=a_sua_chave
+   (so para o formulario enviar email; o ficheiro .env que ja tem no site atual serve).
+4. No terminal, dentro da pasta:  npm install   e depois   npm run dev

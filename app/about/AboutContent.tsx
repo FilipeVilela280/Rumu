@@ -49,9 +49,10 @@ export default function AboutPage() {
         
         {/* Menu Desktop (Esconde no Mobile) */}
         <div className="hidden md:flex gap-6 px-7 py-1">
-          <Link href="/" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">Projects</Link>
-          <Link href="/about" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">About Us</Link>
-          <Link href="/contact" className="text-white text-lg font-bold uppercase tracking-[2px] hover:opacity-70 transition-opacity">Contact Us</Link>
+          <Link href="/" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
+          <Link href="/servicos" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
+          <Link href="/about" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
+          <Link href="/contact" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
         </div>
 
         {/* Botão Hambúrguer (Apenas Mobile) */}
@@ -79,9 +80,10 @@ export default function AboutPage() {
               </div>
               
               <div className="flex flex-col gap-8 mt-20" >
-                <Link onClick={() => setIsMenuOpen(false)} href="/" className="text-black text-4xl font-black uppercase tracking-widest">Projects</Link>
-                <Link onClick={() => setIsMenuOpen(false)} href="/about" className="text-black text-4xl font-black uppercase tracking-widest">About Us</Link>
-                <Link onClick={() => setIsMenuOpen(false)} href="/contact" className="text-black text-4xl font-black uppercase tracking-widest">Contact Us</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/" className="text-black text-4xl font-medium tracking-tight">Projetos</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/servicos" className="text-black text-4xl font-medium tracking-tight">Serviços</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/about" className="text-black text-4xl font-medium tracking-tight">Sobre</Link>
+                <Link onClick={() => setIsMenuOpen(false)} href="/contact" className="text-black text-4xl font-medium tracking-tight">Contacto</Link>
               </div>
 
               <div className="mt-auto flex gap-6 pb-10">
@@ -120,14 +122,14 @@ export default function AboutPage() {
             transition={{ duration: 1 }}
             className="flex flex-col gap-8"
           >
-            <h1 className="text-4xl md:text-6xl font-black uppercase tracking-widest leading-none text-white">
+            <h1 className="text-5xl md:text-7xl font-medium tracking-tight leading-[1.02] text-[#1b1a17]">
               RUMU <br /> STUDIO
             </h1>
-            <p className="text-xs md:text-sm uppercase tracking-[0.2em] leading-loose text-gray-700 max-w-md">
-              We are a studio focused on creating high-fidelity 3D visualizations for architecture and interiors.
-              Our commitment is to transform concepts into visual realities.
+            <p className="text-base md:text-lg leading-relaxed text-black/75 max-w-md">
+              Somos um estúdio de visualização 3D de arquitetura e interiores.
+              Transformamos projetos em imagens realistas, antes de a obra existir.
               <br /><br />
-              Through technological innovation and a keen artistic eye, we help architects and designers communicate their visions in an impactful and comprehensive way.
+              Ajudamos arquitetos e promotores a apresentar e a vender os seus projetos, com renders, vídeos, plantas humanizadas, tours 360° e websites.
             </p>
           </motion.div>
 
@@ -149,7 +151,7 @@ export default function AboutPage() {
       {/* FOOTER */}
       <footer className="bg-[#d3b890] py-8 border-t border-black/5 font-satoshi">
         <div className="w-full flex flex-col md:flex-row justify-between items-center px-10 gap-6 md:gap-0">
-          <p className="text-[10px] tracking-[0.2em] text-gray-500 uppercase font-medium">
+          <p className="text-xs text-black/50">
             © 2025 Rumu Studio.
           </p>
 

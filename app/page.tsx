@@ -2,8 +2,9 @@ import HomeContent from "./HomeContent";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Rumu Studio | From Concept To Reality | 3D Visualization",
-  description: "Estúdio especializado em renderização 3D de interiores e exteriores. Transformamos conceitos em realidade com foco no detalhe, iluminação e realismo.",
+  title: "Rumu Studio | Renders 3D e Visualização Arquitetónica",
+  description: "Renders 3D de exteriores e interiores, vídeos promocionais, plantas humanizadas, tours 360° e websites para arquitetos e promotores. Proposta em 24 a 48 horas.",
+  alternates: { canonical: "/" },
   
   // ADICIONA AS PALAVRAS-CHAVE AQUI:
   keywords: [
@@ -36,11 +37,12 @@ export const metadata: Metadata = {
   ],
 
   openGraph: {
-    title: "Rumu Studio | Especialistas em Visualização 3D",
-    description: "Vê os nossos projetos de renderização 3D focado no realismo.",
+    title: "Rumu Studio | Visualização 3D de Arquitetura",
+    description: "Veja os nossos projetos de renders 3D, vídeos e tours 360°.",
+    locale: "pt_PT",
      images: [
     {
-      url: "public\img2.jpg",
+      url: "/og-image.jpg",
       width: 1200,
       height: 630,
       alt: "Rumu Studio 3D Visualization"
@@ -50,6 +52,33 @@ export const metadata: Metadata = {
   },
 };
 
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Rumu Studio",
+  url: "https://www.rumustudio.pt",
+  logo: "https://www.rumustudio.pt/LOGO_PNG_BRANCO.png",
+  image: "https://www.rumustudio.pt/og-image.jpg",
+  description: "Estúdio de visualização 3D de arquitetura: renders de exteriores e interiores, vídeos, plantas humanizadas, tours 360° e websites.",
+  email: "geral@rumustudio.pt",
+  telephone: "+351910891529",
+  address: { "@type": "PostalAddress", addressLocality: "Vizela", addressCountry: "PT" },
+  areaServed: ["PT", "Worldwide"],
+  sameAs: [
+    "https://www.instagram.com/rumu.studios/",
+    "https://www.linkedin.com/company/110907501/",
+    "https://www.youtube.com/channel/UCHoKpJq_jZLIH8EpNBs0rpg",
+  ],
+};
+
 export default function Page() {
-  return <HomeContent />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
+      />
+      <HomeContent />
+    </>
+  );
 }
