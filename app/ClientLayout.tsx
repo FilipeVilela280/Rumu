@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import localFont from "next/font/local";
 import Lottie from "lottie-react";
+import { Analytics } from "@vercel/analytics/next";
 import animacaoLogo from "../public/AnimacaoLogo.json";
 
 const satoshi = localFont({
@@ -73,6 +74,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
         )}
       </AnimatePresence>
       {children}
+      <Analytics />
     </body>
   );
 }
