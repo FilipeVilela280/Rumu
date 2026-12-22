@@ -1,8 +1,13 @@
 @import "tailwindcss";
 
+/* COR DE FUNDO DO SITE: mude só esta linha para mudar em todas as páginas. */
+@theme {
+  --color-fundo: #ede1cd;
+}
+
 :root {
-  --background: #d3b890;
-  --foreground: #d3b890;
+  --background: var(--color-fundo);
+  --foreground: #1b1a17;
 }
 :root {
   --color-background: var(--background);
@@ -13,8 +18,8 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #d3b890;
-    --foreground: #d3b890;
+    --background: var(--color-fundo);
+    --foreground: #1b1a17;
   }
 }
 
@@ -22,7 +27,7 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-satoshi), system-ui, sans-serif;
-  background:#d3b890;
+  background: var(--color-fundo);
 }
 .menu-text-color {
   color: #050505; /* Substitua pela cor que você quiser */

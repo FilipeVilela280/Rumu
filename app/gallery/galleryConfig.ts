@@ -5,6 +5,9 @@ const R2_DOMAIN = "https://pub-950e208fb23d4df39b95328c7edb4264.r2.dev";
 export const TOTAL_IMAGENS = 67;
 const IMAGENS_ANTIGAS = 58;
 
+// Imagens retiradas do site (os ficheiros foram apagados da pasta public).
+const IMAGENS_REMOVIDAS = [55, 56, 58];
+
 // Imagens novas (59 a 67): aparecem primeiro na grelha.
 const altNovas: { [id: number]: string } = {
   59: "Render 3D de exterior: terraço com vista para a ria",
@@ -58,7 +61,7 @@ export const getGalleryItems = (): MediaItem[] => {
     paramKey: `img=${i + 1}`,
     width: 800,
     height: Math.random() > 0.5 ? 1200 : 600,
-  }));
+  })).filter((im) => !IMAGENS_REMOVIDAS.includes(im.id));
 
   const combined: MediaItem[] = [];
 
@@ -69,7 +72,7 @@ export const getGalleryItems = (): MediaItem[] => {
   // Depois de que imagem antiga entra cada imagem nova (59 a 67).
   const depoisDeAntiga = [7, 10, 12, 15, 18, 21, 25, 29, 33];
   // Depois de que imagem antiga entra cada vídeo novo (8 a 10).
-  const videosDepoisDe = [30, 46, 55];
+  const videosDepoisDe = [30, 46, 54]; // 54 = depois da última imagem antiga (img57)
 
   const extras: { [index: number]: MediaItem[] } = {};
   const juntar = (index: number, item: MediaItem) => {

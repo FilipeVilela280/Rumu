@@ -61,9 +61,9 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             key="loading-screen"
             initial={{ opacity: 1 }} // Já começa visível para não piscar
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#d3b890]"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-fundo"
           >
-            <div className="w-[300px] md:w-[500px]">
+            <div className="w-[300px] md:w-[500px] invert">
               <Lottie 
                 animationData={animacaoLogo} 
                 loop={true} 

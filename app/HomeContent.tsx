@@ -6,9 +6,12 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Instagram, Linkedin, Youtube, MessageCirclePlus, Menu, X } from "lucide-react";
 import { getGalleryItems, MediaItem } from "@/app/gallery/galleryConfig";
+import HeroImagens from "@/app/components/HeroImagens";
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // Verdadeiro quando já se passou do vídeo do topo: o menu fica escuro sobre fundo claro.
+  const [passouTopo, setPassouTopo] = useState(false);
   const [gridItems, setGridItems] = useState<MediaItem[]>([]);
 
   useEffect(() => {
@@ -16,26 +19,37 @@ export default function Home() {
     setGridItems(getGalleryItems());
   }, []);
 
+  useEffect(() => {
+    const verScroll = () => setPassouTopo(window.scrollY > window.innerHeight - 100);
+    verScroll();
+    window.addEventListener("scroll", verScroll, { passive: true });
+    window.addEventListener("resize", verScroll);
+    return () => {
+      window.removeEventListener("scroll", verScroll);
+      window.removeEventListener("resize", verScroll);
+    };
+  }, []);
+
   const getColumnItems = (colIndex: number, numCols: number) => {
     return gridItems.filter((_, index) => index % numCols === colIndex);
   };
 
   return (
-    <main className="min-h-screen bg-[#d3b890] w-full overflow-x-hidden font-satoshi">
+    <main className="min-h-screen bg-fundo w-full overflow-x-hidden font-satoshi">
       {/* Navbar Desktop e Mobile */}
-      <nav className="fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center">
+      <nav className={`fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center transition-colors duration-300 ${passouTopo ? "bg-fundo/95 text-[#1b1a17]" : "text-white"}`}>
         {/* Menu Desktop (Esconde no Mobile) */}
         <div className="hidden md:flex gap-6 px-7 py-1">
-          <Link href="/" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
-          <Link href="/servicos" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
-          <Link href="/about" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
-          <Link href="/contact" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
+          <Link href="/" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
+          <Link href="/servicos" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
+          <Link href="/about" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
+          <Link href="/contact" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
         </div>
 
         {/* Botão Hambúrguer (Apenas Mobile) */}
         <button
           onClick={() => setIsMenuOpen(true)}
-          className="md:hidden text-white hover:opacity-70 transition-opacity"
+          className="md:hidden hover:opacity-70 transition-opacity"
         >
           <Menu size={35} strokeWidth={1.5} />
         </button>
@@ -48,7 +62,7 @@ export default function Home() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-0 bg-[#d3b890] z-[110] flex flex-col p-10 md:hidden"
+              className="fixed inset-0 bg-fundo z-[110] flex flex-col p-10 md:hidden"
             >
               <div className="flex justify-end">
                 <button onClick={() => setIsMenuOpen(false)} className="text-black">
@@ -82,33 +96,13 @@ export default function Home() {
             width={130}
             height={40}
             priority
-            className={`object-contain pointer-events-auto transition-all duration-500 ${isMenuOpen ? 'invert' : ''}`}
+            className={`object-contain pointer-events-auto transition-all duration-500 ${isMenuOpen || passouTopo ? 'invert' : ''}`}
           />
         </Link>
       </div>
 
-      {/* Apresentação: o que fazemos e como falar connosco */}
-      <section className="w-full px-6 md:px-14 pt-28 md:pt-36 pb-8 md:pb-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-        <div className="max-w-2xl">
-          <h1 className="text-4xl md:text-6xl font-medium tracking-tight text-[#1b1a17] leading-[1.05]">
-            Visualização 3D de arquitetura
-          </h1>
-          <p className="mt-4 text-base md:text-lg text-black/70 leading-relaxed">
-            Renders de exteriores e interiores, vídeos promocionais, plantas humanizadas, tours 360° e websites.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-3">
-          <Link href="/contact" className="rounded-full bg-[#1b1a17] text-[#efe9d8] px-7 py-3 text-sm font-medium hover:bg-black/80 transition-colors">
-            Pedir proposta
-          </Link>
-          <a href="https://wa.me/351910891529" target="_blank" rel="noopener noreferrer" className="rounded-full border border-black/30 px-7 py-3 text-sm font-medium text-black hover:bg-black/5 transition-colors">
-            WhatsApp
-          </a>
-          <a href="tel:+351910891529" className="px-2 py-3 text-sm font-medium text-black underline underline-offset-4 decoration-black/30 hover:decoration-black">
-            +351 910 891 529
-          </a>
-        </div>
-      </section>
+      {/* Topo: imagens a passar, com a apresentação e os contactos */}
+      <HeroImagens />
 
       {/* Grelha Masonry */}
       <section className="w-full px-0 py-1">
@@ -177,7 +171,7 @@ export default function Home() {
       </section>
 
       {/* Rodapé */}
-      <footer className="bg-[#d3b890] py-8 border-t border-black/5 font-satoshi">
+      <footer className="bg-fundo py-8 border-t border-black/5 font-satoshi">
         <div className="w-full flex flex-col md:flex-row justify-between items-center px-10 gap-6 md:gap-0">
           <p className="text-xs text-black/50">
             © 2025 Rumu Studio · Vizela, Portugal · <a href="mailto:geral@rumustudio.pt" className="underline">geral@rumustudio.pt</a>

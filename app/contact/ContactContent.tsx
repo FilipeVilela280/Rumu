@@ -51,23 +51,23 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#d3b890] w-full overflow-x-hidden font-satoshi">
+    <main className="min-h-screen bg-fundo w-full overflow-x-hidden font-satoshi">
 
       {/* NAVBAR */}
-      <nav className="fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center">
+      <nav className="fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center bg-fundo/95">
         
         {/* Menu Desktop (Esconde no Mobile) */}
         <div className="hidden md:flex gap-6 px-7 py-1">
-          <Link href="/" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
-          <Link href="/servicos" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
-          <Link href="/about" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
-          <Link href="/contact" className="text-white text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
+          <Link href="/" className="text-[#1b1a17] text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
+          <Link href="/servicos" className="text-[#1b1a17] text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
+          <Link href="/about" className="text-[#1b1a17] text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
+          <Link href="/contact" className="text-[#1b1a17] text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Contacto</Link>
         </div>
 
         {/* Botão Hambúrguer (Apenas Mobile) */}
         <button 
           onClick={() => setIsMenuOpen(true)}
-          className="md:hidden text-white hover:opacity-70 transition-opacity"
+          className="md:hidden text-[#1b1a17] hover:opacity-70 transition-opacity"
         >
           <Menu size={35} strokeWidth={1.5} />
         </button>
@@ -80,7 +80,7 @@ export default function ContactPage() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="fixed inset-0 bg-[#d3b890] z-[110] flex flex-col p-10 md:hidden"
+              className="fixed inset-0 bg-fundo z-[110] flex flex-col p-10 md:hidden"
             >
               <div className="flex justify-end">
                 <button onClick={() => setIsMenuOpen(false)} className="text-black">
@@ -106,7 +106,7 @@ export default function ContactPage() {
       </nav>
 
       {/* LOGO FIXO */}
-      <div className="fixed top-6 left-4 md:left-6 z-50 md:px-7 pointer-events-none">
+      <div className="fixed top-6 left-4 md:left-6 z-[105] md:px-7 pointer-events-none">
                   <Link href="/">
           <Image 
             src="/LOGO_PNG_BRANCO.png" 
@@ -114,7 +114,7 @@ export default function ContactPage() {
             width={130} 
             height={40} 
             priority
-            className={`object-contain pointer-events-auto transition-all duration-500 ${isMenuOpen ? 'invert' : ''}`} 
+            className="object-contain pointer-events-auto invert" 
           />
         </Link>
       </div>
@@ -205,7 +205,7 @@ export default function ContactPage() {
                   animate={{ opacity: 1, scale: 1 }}
                   className="flex flex-col items-start gap-6 py-10"
                 >
-                  <div className="flex items-center gap-4 text-white">
+                  <div className="flex items-center gap-4 text-[#1b1a17]">
                     <CheckCircle2 size={32} strokeWidth={1.5} />
                     <p className="text-base font-medium">Mensagem enviada.</p>
                   </div>
@@ -256,7 +256,7 @@ export default function ContactPage() {
       </section>
 
       {/* FOOTER */}
-      <footer className="bg-[#d3b890] py-10 border-t border-black/5">
+      <footer className="bg-fundo py-10 border-t border-black/5">
         <div className="w-full flex flex-col md:flex-row justify-between items-start px-10">
           <p className="text-xs text-black/50">
             © 2025 Rumu Studio.
