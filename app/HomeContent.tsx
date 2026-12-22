@@ -10,24 +10,11 @@ import HeroImagens from "@/app/components/HeroImagens";
 
 export default function Home() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // Verdadeiro quando já se passou do vídeo do topo: o menu fica escuro sobre fundo claro.
-  const [passouTopo, setPassouTopo] = useState(false);
   const [gridItems, setGridItems] = useState<MediaItem[]>([]);
 
   useEffect(() => {
     // Carrega a lista unificada e misturada de forma automática e segura
     setGridItems(getGalleryItems());
-  }, []);
-
-  useEffect(() => {
-    const verScroll = () => setPassouTopo(window.scrollY > window.innerHeight - 100);
-    verScroll();
-    window.addEventListener("scroll", verScroll, { passive: true });
-    window.addEventListener("resize", verScroll);
-    return () => {
-      window.removeEventListener("scroll", verScroll);
-      window.removeEventListener("resize", verScroll);
-    };
   }, []);
 
   const getColumnItems = (colIndex: number, numCols: number) => {
@@ -37,9 +24,9 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-fundo w-full overflow-x-hidden font-satoshi">
       {/* Navbar Desktop e Mobile */}
-      <nav className={`fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center transition-colors duration-300 ${passouTopo ? "bg-fundo/95 text-[#1b1a17]" : "text-white"}`}>
+      <nav className="fixed top-0 left-0 w-full z-[100] px-6 md:px-8 py-8 md:py-10 flex justify-end items-center text-white">
         {/* Menu Desktop (Esconde no Mobile) */}
-        <div className="hidden md:flex gap-6 px-7 py-1">
+        <div className="hidden md:flex gap-6 px-7 py-1 drop-shadow-[0_0_10px_rgba(0,0,0,0.45)]">
           <Link href="/" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Projetos</Link>
           <Link href="/servicos" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Serviços</Link>
           <Link href="/about" className="text-[15px] font-medium tracking-wide hover:opacity-70 transition-opacity">Sobre</Link>
@@ -49,7 +36,7 @@ export default function Home() {
         {/* Botão Hambúrguer (Apenas Mobile) */}
         <button
           onClick={() => setIsMenuOpen(true)}
-          className="md:hidden hover:opacity-70 transition-opacity"
+          className="md:hidden hover:opacity-70 transition-opacity drop-shadow-[0_0_10px_rgba(0,0,0,0.45)]"
         >
           <Menu size={35} strokeWidth={1.5} />
         </button>
@@ -88,7 +75,7 @@ export default function Home() {
       </nav>
 
       {/* Logótipo Fixo */}
-      <div className="fixed top-6 left-6 z-[105] px-2 md:px-7 pointer-events-none">
+      <div className="fixed top-[30px] md:top-9 left-6 z-[105] px-2 md:px-7 pointer-events-none">
         <Link href="/">
           <Image
             src="/LOGO_PNG_BRANCO.png"
@@ -96,7 +83,7 @@ export default function Home() {
             width={130}
             height={40}
             priority
-            className={`object-contain pointer-events-auto transition-all duration-500 ${isMenuOpen || passouTopo ? 'invert' : ''}`}
+            className={`object-contain pointer-events-auto transition-all duration-500 ${isMenuOpen ? 'invert' : 'drop-shadow-[0_0_10px_rgba(0,0,0,0.45)]'}`}
           />
         </Link>
       </div>

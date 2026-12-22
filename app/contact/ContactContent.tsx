@@ -106,7 +106,7 @@ export default function ContactPage() {
       </nav>
 
       {/* LOGO FIXO */}
-      <div className="fixed top-6 left-4 md:left-6 z-[105] md:px-7 pointer-events-none">
+      <div className="fixed top-[30px] md:top-9 left-4 md:left-6 z-[105] md:px-7 pointer-events-none">
                   <Link href="/">
           <Image 
             src="/LOGO_PNG_BRANCO.png" 

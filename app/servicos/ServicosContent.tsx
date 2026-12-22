@@ -310,7 +310,7 @@ export default function ServicosContent() {
         </AnimatePresence>
       </nav>
 
-      <div className="pointer-events-none fixed top-6 left-4 z-[105] md:left-6 md:px-7">
+      <div className="pointer-events-none fixed top-[30px] md:top-9 left-4 z-[105] md:left-6 md:px-7">
         <Link href="/"><Image src="/LOGO_PNG_BRANCO.png" alt="Rumu Studio" width={130} height={40} className="pointer-events-auto object-contain invert" /></Link>
       </div>
 
